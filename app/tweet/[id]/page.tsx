@@ -1,5 +1,6 @@
 import type { Tweet } from "@/app/types/tweet";
 import Link from "next/link";
+import { Suspense } from "react";
 
 interface TweetDetailsProps {
   params: Promise<{ id: string }>;
@@ -10,10 +11,9 @@ async function getTweet(id: string): Promise<Tweet> {
   return res.json();
 }
 
-export default async function TweetPage({ params }: TweetDetailsProps) {
+async function TweetDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const tweet = await getTweet(id);
-
   return (
     <main>
       <h1>{tweet.title}</h1>
@@ -25,6 +25,20 @@ export default async function TweetPage({ params }: TweetDetailsProps) {
       <Link href="/" style={{ color: "blue", textDecoration: "underline" }}>
         ← Back to Feed
       </Link>
+    </main>
+  );
+}
+
+export default function TweetPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <main>
+      <Suspense fallback={<p>Loading tweet…</p>}>
+        <TweetDetail params={params} />
+      </Suspense>
     </main>
   );
 }
