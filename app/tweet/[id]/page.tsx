@@ -11,7 +11,7 @@ async function getTweet(id: string): Promise<Tweet> {
   return res.json();
 }
 
-async function TweetDetail({ params }: { params: Promise<{ id: string }> }) {
+async function TweetDetail({ params }: TweetDetailsProps) {
   const { id } = await params;
   const tweet = await getTweet(id);
   return (
