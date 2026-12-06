@@ -1,31 +1,25 @@
+// components/Header.tsx
+"use client";
+
 import Link from "next/link";
+import { useAuth } from "../context/AuthContext";
 
 export default function Header() {
+  const { user, loading, logout } = useAuth();
+
   return (
-    <header className="bg-blue-600 text-white">
-      <div className="m-auto max-w-275 overflow-auto px-10 flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-white">Tweety</h1>
-        <nav className="flex gap-4">
-          <Link href="/" className="hover:underline">
-            Home
-          </Link>
-          <Link href="/products" className="hover:underline">
-            Products
-          </Link>
-          <Link href="/products" className="hover:underline">
-            Explore Tweets
-          </Link>{" "}
-          <Link href="/products" className="hover:underline">
-            Post a Tweet
-          </Link>
-          <Link href="/products" className="hover:underline">
-            Trending
-          </Link>
-          <Link href="/products" className="hover:underline">
-            My Profile
-          </Link>
-        </nav>
-      </div>
+    <header>
+      <Link href="/">Twitter Clone</Link>
+      <nav>
+        {loading ? null : user ? (
+          <>
+            <Link href="/profile">@{user.username}</Link>
+            <button onClick={logout}>Log out</button>
+          </>
+        ) : (
+          <Link href="/login">Log in</Link>
+        )}
+      </nav>
     </header>
   );
 }
