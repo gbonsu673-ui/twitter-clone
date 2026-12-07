@@ -12,11 +12,11 @@ export default async function TweetList() {
   return (
     <div className="m-auto max-w-275 overflow-auto px-10">
       <h1 className="my-4">🐥 Explore Latest Tweets</h1>
-      {tweets.posts.map((tweet) => (
-        <Link key={tweet.id} href={`/tweet/${tweet.id}`}>
+      {/* {tweets.posts.map((tweet) => (
+        <Link key={tweet._id} href={`/tweet/${tweet._id}`}>
           <TweetCard tweet={tweet} />
         </Link>
-      ))}
+      ))} */}
     </div>
   );
 }

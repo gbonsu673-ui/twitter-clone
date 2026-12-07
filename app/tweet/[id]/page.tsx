@@ -16,7 +16,7 @@ async function TweetDetail({ params }: TweetDetailsProps) {
   const tweet = await getTweet(id);
   return (
     <main>
-      <h1>{tweet.title}</h1>
+      {/* <h1>{tweet.title}</h1>
       <p>{tweet.body}</p>
       <p>
         👍 {tweet.reactions.likes} | 👎 {tweet.reactions.dislikes}
@@ -24,7 +24,7 @@ async function TweetDetail({ params }: TweetDetailsProps) {
       <p>Tags: {tweet.tags.join(", ")}</p>
       <Link href="/" style={{ color: "blue", textDecoration: "underline" }}>
         ← Back to Feed
-      </Link>
+      </Link> */}
     </main>
   );
 }
