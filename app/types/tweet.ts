@@ -1,15 +1,14 @@
-export interface Tweet {
-  id: number;
-  title: string;
-  body: string;
-  tags: string[];
-  reactions: {
-    likes: number;
-    dislikes: number;
-  };
-  views: number;
-  userId: number;
-}
+// The shape of a tweet as the browser receives it (JSON, so _id is a string)
+// types/tweet.ts
+// The shape of a tweet as the browser receives it (JSON, so _id is a string)
+export type Tweet = {
+  _id: string;
+  content: string;
+  author: string;
+  upvotes: number;
+  downvotes: number;
+  likedBy: string[];
+};
 
 export interface TweetsResponse {
   posts: Tweet[];

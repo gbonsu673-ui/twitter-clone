@@ -6,6 +6,7 @@ export interface ITweet {
   author: string;
   upvotes: number;
   downvotes: number;
+  likedBy: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -28,6 +29,11 @@ const TweetSchema = new Schema<ITweet>(
     downvotes: {
       type: Number,
       default: 0,
+    },
+    // the usernames of everyone who liked a tweet
+    likedBy: {
+      type: [String],
+      default: [],
     },
   },
   // adds createdAt and updatedAt fields automatically

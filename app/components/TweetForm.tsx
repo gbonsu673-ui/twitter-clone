@@ -15,7 +15,7 @@ export default function TweetForm() {
     console.log(result);
   }
   return (
-    <form className="m-auto max-w-275 overflow-auto px-10 my-4 flex flex-col sm:flex-row gap-4">
+    <form className="m-auto max-w-275 overflow-auto px-10 py-6 flex flex-col sm:flex-row gap-4">
       <input
         type="text"
         placeholder="What's happening?"
