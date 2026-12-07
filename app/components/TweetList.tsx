@@ -1,22 +1,30 @@
-import type { TweetsResponse } from "../types/tweet";
-import TweetCard from "./TweetCard";
-import Link from "next/link";
+"use client";
+import TweetCard from "../components/TweetCard";
+import { Tweet } from "../types/tweet"; // replaces the inline type from Milestone 3
+import { useEffect, useState } from "react";
 
-async function getTweets(): Promise<TweetsResponse> {
-  const res = await fetch("https://dummyjson.com/posts");
-  return res.json();
-}
+export default function TweetList() {
+  const [tweets, setTweets] = useState<Tweet[]>([]);
 
-export default async function TweetList() {
-  const tweets = await getTweets();
+  useEffect(() => {
+    async function fetchTweets() {
+      const res = await fetch("/api/tweets");
+      const data = await res.json();
+      setTweets(data);
+    }
+    fetchTweets();
+  }, []);
+
   return (
-    <div className="m-auto max-w-275 overflow-auto px-10">
-      <h1 className="my-4">🐥 Explore Latest Tweets</h1>
-      {/* {tweets.posts.map((tweet) => (
-        <Link key={tweet._id} href={`/tweet/${tweet._id}`}>
-          <TweetCard tweet={tweet} />
-        </Link>
-      ))} */}
+    <div>
+      <h1 className="mb-4 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+        Explore Tweets
+      </h1>
+      <ul>
+        {tweets.map((tweet) => (
+          <TweetCard key={tweet._id} tweet={tweet} />
+        ))}
+      </ul>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { getAuthUser } from "@/lib/auth";
 import { makeSureDBIsReady } from "@/lib/db";
 import { Tweet } from "@/models/Tweet";
 
@@ -12,15 +13,20 @@ export async function GET() {
   }
 }
 
-// POST /api/tweets → create a new tweet
+// POST /api/tweets → create a new tweet (requires a login)
 export async function POST(request: Request) {
+  // require login
+  const authUser = await getAuthUser();
+  if (!authUser) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
   await makeSureDBIsReady();
   const body: { content?: string; author?: string } = await request.json();
   try {
     // we pick the fields ourselves, so nobody can sneak in e.g upvotes: 9999
     const tweet = await Tweet.create({
       content: body.content,
-      author: body.author,
+      author: authUser.username, // the author comes from the verified token, NOT from the request body
     });
     return Response.json(tweet, { status: 201 });
   } catch (error) {
