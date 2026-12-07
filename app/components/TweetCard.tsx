@@ -96,24 +96,7 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
               </span>
               <span>{likeCount}</span>
             </button>
-            <button
-              aria-label={`Downvote tweet by ${tweet.author}`}
-              className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium text-slate-500 transition hover:bg-sky-50 hover:text-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 disabled:cursor-not-allowed disabled:opacity-50"
-              disabled={downvoting}
-              onClick={handleDownvote}
-              type="button"
-            >
-              <span aria-hidden="true" className="text-lg leading-none">
-                ↓
-              </span>
-              <span>{downvoteCount}</span>
-            </button>
           </div>
-          {downvoteError && (
-            <p className="mt-2 text-sm text-red-600" role="alert">
-              {downvoteError}
-            </p>
-          )}
         </div>
       </div>
       {/* your upvote / downvote buttons from Milestone 3 can stay here */}
