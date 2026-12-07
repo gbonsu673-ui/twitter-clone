@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../context/AuthContext";
 import { useLikes } from "../context/LikesContext";
@@ -10,9 +9,6 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
   const { user } = useAuth();
   const { likedTweetIds, toggleLike } = useLikes();
   const router = useRouter();
-  const [downvoteCount, setDownvoteCount] = useState(tweet.downvotes);
-  const [downvoting, setDownvoting] = useState(false);
-  const [downvoteError, setDownvoteError] = useState("");
 
   const liked = likedTweetIds.includes(tweet._id);
 
@@ -28,40 +24,6 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
       router.push("/login"); // friendly UX only. The API checks again!
     }
     toggleLike(tweet._id);
-  }
-
-  async function handleDownvote() {
-    setDownvoteError("");
-    setDownvoting(true);
-
-    try {
-      const response = await fetch(`/api/tweets/${tweet._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "down" }),
-      });
-      const data: { downvotes?: unknown; error?: unknown } =
-        await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          typeof data.error === "string"
-            ? data.error
-            : `Could not downvote tweet (HTTP ${response.status})`,
-        );
-      }
-      if (typeof data.downvotes !== "number") {
-        throw new Error("The server returned an invalid vote count");
-      }
-
-      setDownvoteCount(data.downvotes);
-    } catch (err) {
-      setDownvoteError(
-        err instanceof Error ? err.message : "Could not downvote tweet",
-      );
-    } finally {
-      setDownvoting(false);
-    }
   }
 
   return (
@@ -83,7 +45,7 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
           <p className="whitespace-pre-wrap break-words leading-6 text-slate-800">
             {tweet.content}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          <div className="mt-4 flex items-center">
             <button
               aria-label={`${liked ? "Unlike" : "Like"} tweet by ${tweet.author}`}
               aria-pressed={liked}
