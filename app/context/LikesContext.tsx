@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 type LikesContextValue = {
   likedTweetIds: string[];
@@ -20,7 +20,7 @@ export function LikesProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const [likedIds, setLikedIds] = useState<string[]>([]);
 
-  // Load this user's likes from the server whenever the user changes
+  // Load this user's likes form the server whenever the user changes
   useEffect(() => {
     if (!user) return;
 
