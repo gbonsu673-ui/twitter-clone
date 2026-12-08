@@ -2,6 +2,9 @@
 // types/tweet.ts
 export type Tweet = {
   _id: string;
+  title: string;
+  genre: string;
+  url: string;
   content: string;
   author: string;
   upvotes: number;

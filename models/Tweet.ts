@@ -2,6 +2,9 @@ import { Schema, model, models, Model } from "mongoose";
 
 // describes what a tweet looks like in TypeScript
 export interface ITweet {
+  title: string;
+  genre: string;
+  url: string;
   content: string;
   author: string;
   upvotes: number;
@@ -13,6 +16,22 @@ export interface ITweet {
 
 const TweetSchema = new Schema<ITweet>(
   {
+    title: {
+      type: String,
+      required: true,
+      maxLength: [280, "Tweet cannot be more than 280 characters"],
+    },
+
+    genre: {
+      type: String,
+      default: "other",
+    },
+
+    url: {
+      type: String,
+      default: "",
+    },
+
     content: {
       type: String,
       required: true,
