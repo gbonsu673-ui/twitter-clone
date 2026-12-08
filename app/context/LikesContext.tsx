@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { useAuth } from "../context/AuthContext";
+import { notifyTweetsUpdated } from "@/lib/tweets-events";
 
 type LikesContextValue = {
   likedTweetIds: string[];
@@ -52,10 +53,12 @@ export function LikesProvider({ children }: { children: ReactNode }) {
       const res = await fetch(`/api/tweets/${tweetId}/like`, {
         method: "POST",
       });
+
       if (!res.ok) throw new Error("Like failed");
 
       const data: { liked: boolean } = await res.json();
       setLiked(tweetId, data.liked); // 2. trust the server's answer
+      notifyTweetsUpdated();
     } catch {
       setLiked(tweetId, wasLiked); // 3. something failed: roll back
     }
