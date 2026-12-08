@@ -21,10 +21,18 @@ export async function POST(request: Request) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
   await makeSureDBIsReady();
-  const body: { content?: string; author?: string } = await request.json();
+  const body: {
+    title?: string;
+    genre?: string;
+    url?: string;
+    content?: string;
+  } = await request.json();
   try {
     // we pick the fields ourselves, so nobody can sneak in e.g upvotes: 9999
     const tweet = await Tweet.create({
+      title: body.title,
+      genre: body.genre,
+      url: body.url,
       content: body.content,
       author: authUser.username, // the author comes from the verified token, NOT from the request body
     });
@@ -36,3 +44,4 @@ export async function POST(request: Request) {
     return Response.json({ error: message }, { status: 400 });
   }
 }
+

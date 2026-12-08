@@ -28,10 +28,15 @@ export async function POST(_request: Request, { params }: RouteContext) {
   //$addToSet adds the name only if it is not there yet.
   //$pull removes it
   const update = alreadyLiked
-    ? { $pull: { likedBy: authUser.username } }
-    : { $addToSet: { likedBy: authUser.username } };
+    ? { $pull: { likedBy: authUser.username }, $inc: { upvotes: -1 } }
+    : { $addToSet: { likedBy: authUser.username }, $inc: { upvotes: 1 } };
 
-  const tweet = await Tweet.findByIdAndUpdate(id, update, { new: true });
+  const filter = alreadyLiked
+    ? { _id: id, likedBy: authUser.username } // only if still liked
+    : { _id: id, likedBy: { $ne: authUser.username } }; // only if not yet liked
+
+  const tweet = await Tweet.findOneAndUpdate(filter, update, { new: true });
+
   if (!tweet) {
     return Response.json({ error: "Tweet not found" }, { status: 404 });
   }

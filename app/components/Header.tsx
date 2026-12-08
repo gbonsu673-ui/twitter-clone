@@ -15,9 +15,9 @@ export default function Header() {
           href="/"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-500 text-xl font-bold text-white transition group-hover:bg-sky-600">
-            t
+            E
           </span>
-          <span>Twitter Clone</span>
+          <span>Écoute</span>
         </Link>
         <nav aria-label="Main navigation" className="flex items-center gap-2">
           {loading ? null : user ? (
