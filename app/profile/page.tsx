@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Tweet } from "../types/tweet";
 import TweetCard from "../components/TweetCard";
 import { TWEETS_UPDATED_EVENT } from "@/lib/tweets-events";
+import Link from "next/link";
 
 export default function ProfilePage() {
   const { user, loading } = useAuth();
@@ -25,10 +26,10 @@ export default function ProfilePage() {
       const data: Tweet[] = await res.json();
       const username = user?.username;
 
-      const addedPosts = username
-        ? data.filter((post) => post.likedBy?.includes(username))
+      const userPosts = username
+        ? data.filter((post) => post.author === username)
         : [];
-      setLikedPosts(addedPosts);
+      setLikedPosts(userPosts);
     }
     fetchTweets();
     window.addEventListener(TWEETS_UPDATED_EVENT, fetchTweets);
@@ -54,6 +55,12 @@ export default function ProfilePage() {
   return (
     <main className="min-h-[calc(100vh-5rem)] bg-slate-50 px-4 py-8 sm:px-6">
       <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <Link
+          className="m-3 inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+          href="/"
+        >
+          Back to feed
+        </Link>
         <div aria-hidden="true" className="h-36 bg-slate-100 sm:h-48" />
 
         <section aria-label="Profile information" className="px-5 pb-6 sm:px-8">

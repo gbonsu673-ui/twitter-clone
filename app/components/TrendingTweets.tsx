@@ -3,6 +3,7 @@ import { Tweet } from "../types/tweet"; // replaces the inline type from Milesto
 import { useEffect, useState } from "react";
 import TrendingSong from "./TrendingSong";
 import { TWEETS_UPDATED_EVENT } from "@/lib/tweets-events";
+import Link from "next/link";
 
 export default function TrendingTweets() {
   const [tweets, setTweets] = useState<Tweet[]>([]);
@@ -31,11 +32,13 @@ export default function TrendingTweets() {
   return (
     <div>
       <h1 className="mb-4 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-        Trending Songs
+        Trending 🔥
       </h1>
       <ul>
         {tweets.map((tweet) => (
-          <TrendingSong key={tweet._id} tweet={tweet} />
+          <Link key={tweet._id} href={`tweet/${tweet._id}`}>
+            <TrendingSong tweet={tweet} />
+          </Link>
         ))}
       </ul>
     </div>

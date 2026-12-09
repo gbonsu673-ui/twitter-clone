@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "../context/AuthContext";
 import { useLikes } from "../context/LikesContext";
 import type { Tweet } from "../types/tweet";
+import Link from "next/link";
 
 const genreColors: Record<string, string> = {
   pop: "bg-pink-100 text-pink-800 ring-pink-200",
@@ -19,12 +20,7 @@ function getMediaPlatform(value: string) {
     const url = new URL(value);
     const hostname = url.hostname.toLowerCase();
 
-    if (
-      url.protocol !== "https:" ||
-      url.username ||
-      url.password ||
-      url.port
-    ) {
+    if (url.protocol !== "https:" || url.username || url.password || url.port) {
       return null;
     }
 
@@ -100,15 +96,20 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
                     "bg-slate-100 text-slate-700 ring-slate-200"
                   }`}
                 >
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-current"
+                  />
                   {tweet.genre}
                 </span>
               )}
             </div>
           )}
-          <p className="whitespace-pre-wrap break-words leading-6 text-slate-800">
-            {tweet.content}
-          </p>
+          <Link href={`/tweet/${tweet._id}`}>
+            <p className="whitespace-pre-wrap break-words leading-6 text-slate-800">
+              {tweet.content}
+            </p>
+          </Link>
           {mediaPlatform && (
             <a
               className="mt-3 inline-flex max-w-full items-center gap-2 break-all rounded-lg bg-slate-50 px-3 py-2 text-sm font-semibold text-sky-700 transition hover:bg-sky-50 hover:text-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"

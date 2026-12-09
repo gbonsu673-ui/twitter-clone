@@ -24,7 +24,7 @@ export default function TweetList() {
   return (
     <div>
       <h1 className="mb-4 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-        Song Recommendations
+        Song Recommendations 💥
       </h1>
       <ul>
         {tweets.map((tweet) => (

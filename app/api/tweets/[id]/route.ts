@@ -12,6 +12,14 @@ export async function GET(_request: Request, { params }: RouteContext) {
   if (!isValidObjectId(id)) {
     return Response.json({ error: "Invalid tweet id" }, { status: 400 });
   }
+
+  await makeSureDBIsReady();
+  const tweet = await Tweet.findById(id);
+  if (!tweet) {
+    return Response.json({ error: "Tweet not found" }, { status: 404 });
+  }
+
+  return Response.json(tweet);
 }
 
 // PATCH /api/tweets/<id>

@@ -1,6 +1,6 @@
 "use client";
 import { type FormEvent, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import { notifyTweetsUpdated } from "@/lib/tweets-events";
 
 const genres = ["pop", "hip hop", "rock", "electronic", "r&b", "afrobeats"];
@@ -68,7 +68,13 @@ export default function TweetForm() {
 
     if (response.ok) {
       setSuccess(true);
+      setTitle("");
+      setGenre("");
+      setUrl("");
+      setUrlError("");
+      setContent("");
       notifyTweetsUpdated();
+      redirect("/");
     }
   }
   return (
@@ -140,9 +146,7 @@ export default function TweetForm() {
           <label className="flex flex-col gap-2 text-sm font-semibold text-slate-700 sm:col-span-2">
             YouTube or Spotify link
             <input
-              aria-describedby={
-                urlError ? "media-url-error" : "media-url-hint"
-              }
+              aria-describedby={urlError ? "media-url-error" : "media-url-hint"}
               aria-invalid={Boolean(urlError)}
               className={`w-full rounded-xl border bg-slate-50 px-4 py-3 text-base font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                 urlError

@@ -40,7 +40,7 @@ export default function LoginPage() {
         <section className="flex flex-col justify-between bg-sky-500 p-8 text-white sm:p-12 lg:p-14">
           <div>
             <div className="mb-12 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-2xl font-bold">
-              t
+              E
             </div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-sky-100">
               Your world, connected
