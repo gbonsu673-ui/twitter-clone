@@ -12,13 +12,10 @@ export default function TrendingTweets() {
     async function fetchTweets() {
       const res = await fetch("/api/tweets", { cache: "no-store" });
       const data = await res.json();
-      const trendingPosts = data
-        .filter(
-          (post: Tweet) =>
-            data.filter((other: Tweet) => other.upvotes > post.upvotes).length <
-            3,
-        )
-        .sort((a: Tweet, b: Tweet) => b.upvotes - a.upvotes);
+      const sortPosts = data.sort(
+        (a: Tweet, b: Tweet) => b.upvotes - a.upvotes,
+      );
+      const trendingPosts = sortPosts.slice(0, 3);
       setTweets(trendingPosts);
     }
     fetchTweets();

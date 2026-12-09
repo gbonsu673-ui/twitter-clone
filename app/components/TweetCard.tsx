@@ -1,10 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useLikes } from "../context/LikesContext";
 import type { Tweet } from "../types/tweet";
 import Link from "next/link";
+import { notifyTweetsUpdated } from "@/lib/tweets-events";
 
 const genreColors: Record<string, string> = {
   pop: "bg-pink-100 text-pink-800 ring-pink-200",
@@ -46,6 +48,9 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
   const { user } = useAuth();
   const { likedTweetIds, toggleLike } = useLikes();
   const router = useRouter();
+  const pathname = usePathname();
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const liked = likedTweetIds.includes(tweet._id);
 
@@ -60,6 +65,39 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
 
   // disable like button if the user is also the author of the post
   const isDisabled = tweet.author === user?.username;
+
+  async function handleDelete() {
+    setIsDeleting(true);
+    setDeleteError(null);
+
+    try {
+      const response = await fetch(`/api/tweets/${tweet._id}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        const result: { error?: string } = await response.json();
+        throw new Error(
+          result.error ?? "Unable to delete this recommendation.",
+        );
+      }
+
+      notifyTweetsUpdated();
+      if (pathname === `/tweet/${tweet._id}`) {
+        router.replace("/");
+      } else {
+        router.refresh();
+      }
+    } catch (error) {
+      setDeleteError(
+        error instanceof Error
+          ? error.message
+          : "Unable to delete this recommendation.",
+      );
+    } finally {
+      setIsDeleting(false);
+    }
+  }
 
   function handleLike() {
     if (!user) {
@@ -147,6 +185,14 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
               </span>
               <span>{likeCount}</span>
             </button>
+            {user?.username === tweet.author && (
+              <button
+                className="rounded-full px-3 py-1.5 text-sm font-medium text-rose-600 transition hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500"
+                disabled={isDeleting}
+                onClick={handleDelete}
+                type="button"
+              ></button>
+            )}
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import TweetForm from "../components/TweetForm";
 
-export default function page() {
+export default function ShareSongPage() {
   return (
     <main className="min-h-[calc(100vh-5rem)] bg-slate-50">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 justify-items-center px-4 py-8 sm:px-6">

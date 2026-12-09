@@ -134,7 +134,7 @@ export default function TweetForm() {
               value={genre}
             >
               <option disabled value="">
-                Choose a genre
+                Genre
               </option>
               {genres.map((option) => (
                 <option key={option} value={option}>
@@ -163,7 +163,7 @@ export default function TweetForm() {
                   setUrlError("");
                 }
               }}
-              placeholder="https://"
+              placeholder="Paste link here"
               type="url"
               value={url}
             />
