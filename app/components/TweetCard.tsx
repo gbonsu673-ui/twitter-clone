@@ -144,7 +144,7 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
             </div>
           )}
           <Link href={`/tweet/${tweet._id}`}>
-            <p className="whitespace-pre-wrap break-words leading-6 text-slate-800">
+            <p className="whitespace-pre-wrap wrap-break-word leading-6 text-slate-800">
               {tweet.content}
             </p>
           </Link>
@@ -191,12 +191,18 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
                 disabled={isDeleting}
                 onClick={handleDelete}
                 type="button"
-              ></button>
+              >
+                {isDeleting ? "Deleting…" : "Delete"}
+              </button>
             )}
           </div>
+          {deleteError && (
+            <p className="mt-2 text-sm text-rose-700" role="alert">
+              {deleteError}
+            </p>
+          )}
         </div>
       </div>
-      {/* your upvote / downvote buttons from Milestone 3 can stay here */}
     </li>
   );
 }

@@ -15,7 +15,7 @@ export default function ExplorePage() {
 
         {user && (
           <section className="order-2 min-w-0 xl:col-span-2 xl:sticky xl:top-24 xl:self-start">
-            <h1 className="mb-4 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{`Hey ${user.username} 👋`}</h1>
+            <h1 className="mb-4 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{`Let's hear it, ${user.username} 👌`}</h1>
             <div className="w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <TweetForm />
             </div>

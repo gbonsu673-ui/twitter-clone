@@ -4,7 +4,7 @@ export default function WelcomeSection() {
   return (
     <div
       aria-labelledby="welcome-heading"
-      className="relative isolate overflow-hidden rounded-3xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-cyan-50 mt-4 px-6 py-10 shadow-sm sm:px-10 sm:py-14 lg:px-14"
+      className="relative isolate overflow-hidden rounded-3xl border border-sky-100 bg-linear-to-br from-sky-50 via-white to-cyan-50 mt-4 px-6 py-10 shadow-sm sm:px-10 sm:py-14 lg:px-14"
     >
       <div
         aria-hidden="true"
