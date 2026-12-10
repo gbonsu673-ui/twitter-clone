@@ -1,4 +1,4 @@
-# Écoute — Song Recommendations
+# Écoute — Song Recommendations Site
 
 Écoute is a music recommendation app where people can share songs, tell others what they think, and discover tracks recommended by the community. Recommendations include a title, genre, post text, and an optional YouTube or Spotify link. Songs and user accounts are stored in MongoDB.
 
